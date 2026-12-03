@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { perfil, hero, proyectos, stack, formacion, extra } from './data.js'
+import { perfil, hero, experiencia, proyectos, stack, formacion, extra } from './data.js'
 
 const Arrow = () => <span className="arrow" aria-hidden>↗</span>
 
@@ -69,6 +69,43 @@ function Hero() {
   )
 }
 
+function Experiencia() {
+  if (!experiencia.length) return null
+  return (
+    <Card className="experiencia" id="experiencia">
+      <Label>EXPERIENCIA</Label>
+      <ul>
+        {experiencia.map((e) => {
+          const Tag = e.link ? 'a' : 'div'
+          const linkProps = e.link ? { href: e.link, target: '_blank', rel: 'noreferrer' } : {}
+          return (
+            <li key={e.empresa + e.rol}>
+              <Tag className="exp" {...linkProps}>
+                <div className="exp-head">
+                  <span className="p-tag">
+                    {e.desde} — {e.actual ? 'HOY' : e.hasta}
+                    {e.actual && <em className="live"> · ACTUAL</em>}
+                  </span>
+                  <h3>{e.empresa} {e.link && <Arrow />}</h3>
+                  <p className="exp-rol">{e.rol}</p>
+                </div>
+                <div className="p-body">
+                  <p>{e.desc}</p>
+                  {e.stack?.length > 0 && (
+                    <div className="chips">
+                      {e.stack.map((s) => <span key={s}>{s}</span>)}
+                    </div>
+                  )}
+                </div>
+              </Tag>
+            </li>
+          )
+        })}
+      </ul>
+    </Card>
+  )
+}
+
 function Proyectos() {
   return (
     <Card className="proyectos" id="proyectos">
@@ -79,8 +116,8 @@ function Proyectos() {
             <a
               className="proyecto"
               href={p.link || undefined}
-              target="_blank"
-              rel="noreferrer"
+              target={p.link ? '_blank' : undefined}
+              rel={p.link ? 'noreferrer' : undefined}
             >
               <div className="p-head">
                 <span className="p-tag">
@@ -95,7 +132,7 @@ function Proyectos() {
                   {p.stack.map((s) => <span key={s}>{s}</span>)}
                 </div>
               </div>
-              <Arrow />
+              {p.link && <Arrow />}
             </a>
           </li>
         ))}
@@ -154,6 +191,7 @@ export default function App() {
       </div>
       <div className="col-right">
         <Hero />
+        <Experiencia />
         <Proyectos />
       </div>
       <div className="row-bottom">

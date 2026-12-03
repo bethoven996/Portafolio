@@ -13,7 +13,7 @@ export const perfil = {
     { t: "Construyo " },
     { t: "soluciones de IA aplicadas", strong: true },
     {
-      t: " a problemas reales: chatbots con RAG, modelos de machine learning y visión por computadora. ",
+      t: " a problemas reales: modelos de machine learning, LLMs con RAG, visión por computadora y desarrollo web. ",
     },
     { t: "Del dataset al deploy.", strong: true },
   ],
@@ -21,8 +21,8 @@ export const perfil = {
   linkedin: "https://www.linkedin.com/in/betonarvaez",
   github: "https://github.com/bethoven996",
   cv: "", // ej: '/cv-norberto-narvaez.pdf' (poné el PDF en /public). Vacío = no se muestra.
-  estado: "DISPONIBLE / OPEN TO WORK",
-  busco: "Trainee / Junior en AI-ML · Remoto, híbrido o presencial en Rosario",
+  estado: "TRABAJANDO EN WEB SERVICE",
+  busco: "Abierto a nuevas propuestas en AI / ML · Remoto, híbrido o presencial en Rosario",
 };
 
 export const hero = {
@@ -30,17 +30,23 @@ export const hero = {
   cta: "CONTACTAME",
 };
 
+// Experiencia laboral. actual: true = muestra el indicador "ACTUAL".
+export const experiencia = [
+  {
+    empresa: "WEB SERVICE",
+    rol: "Desarrollador web", // TODO: confirmá tu rol
+    desde: "2026", // TODO: confirmá desde cuándo (ej. "MAR 2026")
+    hasta: "",
+    actual: true,
+    desc: "Creación de páginas web y paneles de ventas para emprendimientos: desde el diseño del sitio hasta la puesta en línea.",
+    stack: ["React", "JavaScript", "HTML / CSS", "Firebase", "Cloudflare Workers", "Netlify", "Diseño responsive"], // TODO: confirmá las tecnologías
+    link: "https://web-services.webservis.workers.dev/",
+  },
+];
+
 // tag: categoría corta que aparece arriba del nombre
 // link: a dónde te manda al hacer click en la fila (demo si hay, si no el repo)
 export const proyectos = [
-  {
-    nombre: "BORIS",
-    tag: "LLM · RAG",
-    desc: "Chatbot para una farmacia real: el cliente pregunta por un producto y Boris responde precio y disponibilidad, con memoria de la conversación.",
-    stack: ["LangChain", "Groq", "FAISS", "Streamlit"],
-    link: "https://chatbotborisgit-txsap7uqcdfdunwmeo9ppi.streamlit.app/",
-    live: true,
-  },
   {
     nombre: "RASTREADOR DE OFERTAS",
     tag: "SCRAPING · WEB",

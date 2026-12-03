@@ -1,3 +1,9 @@
 node_modules
 dist
 .vercel
+.env
+
+# Repos de otros proyectos que viven en esta carpeta (no son parte del portfolio)
+Proyecto/
+Proyecto_basquet/
+.qodo/

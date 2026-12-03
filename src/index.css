@@ -89,7 +89,10 @@ button {
   animation-delay: 0.12s;
 }
 .col-right .card:nth-child(2) {
-  animation-delay: 0.2s;
+  animation-delay: 0.16s;
+}
+.col-right .card:nth-child(3) {
+  animation-delay: 0.22s;
 }
 .row-bottom .card {
   animation-delay: 0.28s;
@@ -265,6 +268,38 @@ a:hover .arrow {
     border-color 0.2s;
 }
 
+/* ── experiencia ────────────────────────── */
+.experiencia ul {
+  list-style: none;
+}
+.exp {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+.experiencia li + li .exp {
+  margin-top: 28px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+.exp-head h3 {
+  margin-top: 6px;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: 0.01em;
+  transition: color 0.2s;
+}
+a.exp:hover h3 {
+  color: var(--accent);
+}
+.exp-rol {
+  margin-top: 4px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
 /* ── proyectos ──────────────────────────── */
 .proyectos {
   padding-left: 0;
@@ -364,6 +399,9 @@ a:hover .arrow {
 }
 
 /* ── bottom row ─────────────────────────── */
+.f-item + .f-item {
+  margin-top: 26px;
+}
 .f-item h3 {
   font-size: 17px;
   font-weight: 500;
@@ -522,6 +560,10 @@ footer {
   }
   .proyecto > .arrow {
     display: none;
+  }
+  .exp {
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
   .bio {
     margin-top: 36px;
